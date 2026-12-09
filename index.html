@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHONTHICHA // PARAMEDIC ZINE '26</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Retro & Thai Modern-Vintage Pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'paper': '#F4EFE6',       // สีกระดาษวินเทจครีมอุ่น
+                        'paper-dark': '#E6DEC8',  // สีกระดาษเข้ม
+                        'ink': '#18181B',         // สีหมึกพิมพ์ดำสนิท
+                        'rust': '#D94E1F',        // สีส้มอิฐเรโทร (Emergency/Vintage Vibe)
+                        'mustard': '#EAB308',     // สีเหลืองมัสตาร์ด
+                        'sage': '#4D7C0F',        // สีเขียวมะกอกวินเทจ
+                        'cobalt': '#1D4ED8'       // สีน้ำเงินโคบอลต์ยุค 90s
+                    },
+                    fontFamily: {
+                        'display': ['Syne', 'Chakra Petch', 'sans-serif'],
+                        'thai': ['Anuphan', 'sans-serif'],
+                        'mono': ['Courier Prime', 'monospace'],
+                    },
+                    boxShadow: {
+                        'retro': '6px 6px 0px 0px #18181B',
+                        'retro-sm': '3px 3px 0px 0px #18181B',
+                        'retro-lg': '10px 10px 0px 0px #18181B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Vintage Texture & Animations (Minimal & Necessary) -->
+    <style>
+        /* ลายจุด Halftone และ Paper Grain แบบวินเทจ */
+        body {
+            background-color: #F4EFE6;
+            background-image: radial-gradient(#18181B 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            color: #18181B;
+            overflow-x: hidden;
+        }
+
+        /* เอฟเฟกต์ตัววิ่ง Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 22s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* เอฟเฟกต์สติกเกอร์หมุนช้าๆ */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 18s linear infinite;
+        }
+    </style>
+</head>
+<body class="font-thai antialiased selection:bg-rust selection:text-paper">
+
+    <!-- Top Retro Ticker Bar (แถบข้อความวิ่งสไตล์นิตยสารยุค 90s) -->
+    <div class="bg-ink text-paper border-b-4 border-ink py-2 overflow-hidden font-mono text-xs sm:text-sm tracking-widest uppercase">
+        <div class="animate-marquee">
+            <span class="mx-4">★ EMERGENCY MEDICAL TECHNICIAN STUDENT</span>
+            <span class="mx-4 text-mustard">★ SCPHKK KHON KAEN</span>
+            <span class="mx-4">★ SAVING LIVES & STAYING COOL</span>
+            <span class="mx-4 text-rust">★ VINTAGE EDITION PORTFOLIO 2026</span>
+            <span class="mx-4">★ READY FOR ACTION 24/7</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="mx-4">★ EMERGENCY MEDICAL TECHNICIAN STUDENT</span>
+            <span class="mx-4 text-mustard">★ SCPHKK KHON KAEN</span>
+            <span class="mx-4">★ SAVING LIVES & STAYING COOL</span>
+            <span class="mx-4 text-rust">★ VINTAGE EDITION PORTFOLIO 2026</span>
+            <span class="mx-4">★ READY FOR ACTION 24/7</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b-4 border-ink">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-3">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="bg-rust text-paper font-display font-extrabold px-3 py-1 border-2 border-ink rounded-lg shadow-retro-sm group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-none transition-all">
+                    EMT'69
+                </span>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-tight">CHONTHICHA.P</span>
+            </a>
+
+            <!-- Nav Links -->
+            <div class="hidden md:flex items-center gap-6 font-mono font-bold text-sm">
+                <a href="#about" class="hover:text-rust hover:underline decoration-2 underline-offset-4">01. ABOUT_ME</a>
+                <a href="#skills" class="hover:text-rust hover:underline decoration-2 underline-offset-4">02. SKILLS_&_GEAR</a>
+                <a href="#projects" class="hover:text-rust hover:underline decoration-2 underline-offset-4">03. FIELD_LOG</a>
+                <a href="#contact" class="hover:text-rust hover:underline decoration-2 underline-offset-4">04. DISPATCH</a>
+            </div>
+
+            <!-- Interactive Edit Mode Toggle (ฟีเจอร์พิเศษให้แก้ไขข้อความบนหน้าเว็บได้ทันที) -->
+            <button id="editToggleBtn" onclick="toggleEditMode()" class="bg-mustard hover:bg-yellow-400 text-ink font-mono font-bold text-xs sm:text-sm px-3 py-2 border-2 border-ink rounded-lg shadow-retro-sm active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-2">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span id="editBtnText">แก้ไขข้อมูลหน้าเว็บ</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Edit Mode Banner Notification -->
+    <div id="editBanner" class="hidden bg-rust text-paper text-center py-2 px-4 font-mono text-xs sm:text-sm border-b-4 border-ink">
+        <i class="fa-solid fa-sparkles mr-1"></i> <b>โหมดแก้ไขเปิดอยู่:</b> คลิกที่ข้อความใดก็ได้บนหน้าเว็บเพื่อพิมพ์แก้ไขข้อมูลของคุณเอง แล้วกดปุ่ม "บันทึก & ดูตัวอย่าง" ด้านบน!
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+        <!-- HERO SECTION: Vintage Zine Cover Style -->
+        <section id="about" class="relative bg-paper border-4 border-ink rounded-2xl p-6 sm:p-10 md:p-12 shadow-retro-lg">
+            <!-- Decorative Vintage Stamp -->
+            <div class="hidden sm:flex absolute -top-6 -right-6 w-24 h-24 bg-mustard border-4 border-ink rounded-full items-center justify-center shadow-retro rotate-12 z-10">
+                <div class="text-center font-mono font-bold text-xs leading-tight animate-spin-slow">
+                    ★ CERTIFIED ★<br>PARAMEDIC<br>VIBES
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Column: Intro Typography -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 bg-paper-dark border-2 border-ink px-3 py-1 rounded-full font-mono text-xs font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rust animate-pulse"></span>
+                        <span class="editable">ISSUE NO. 01 // KHON KAEN, THAILAND</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight text-ink">
+                        สวัสดี! เราชื่อ <br>
+                        <span class="inline-block bg-rust text-paper px-3 py-1 mt-1 border-2 border-ink rounded-xl -rotate-1 shadow-retro-sm editable">
+                            ชลธิชา โพธิ์ไชยรัตน์
+                        </span>
+                    </h1>
+
+                    <p class="font-mono text-base sm:text-lg font-bold text-ink/90 bg-mustard/40 border-l-4 border-ink pl-4 py-2 rounded-r-lg editable">
+                        นักศึกษา ปวส. สาขาวิชาฉุกเฉินการแพทย์ (Emergency Medical Technician) วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น
+                    </p>
+
+                    <p class="text-base sm:text-lg leading-relaxed text-ink/80 editable">
+                        "พร้อมลุยทุกสถานการณ์ฉุกเฉิน ด้วยหัวใจที่นิ่งสงบและสกิลการช่วยชีวิตแบบจัดเต็ม" — ชื่นชอบการเรียนรู้เทคโนโลยี AI ใหม่ๆ มาประยุกต์ใช้ในงานการแพทย์ฉุกเฉิน ถ่ายภาพฟิล์ม และสะสมของวินเทจยุค 90s
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-2 flex flex-wrap gap-4">
+                        <a href="#projects" class="bg-ink text-paper hover:bg-rust font-mono font-bold px-6 py-3 border-2 border-ink rounded-xl shadow-retro hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-2">
+                            <span>ดูผลงาน & เคสฝึกปฏิบัติ</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button onclick="copyEmail()" class="bg-paper hover:bg-paper-dark text-ink font-mono font-bold px-5 py-3 border-2 border-ink rounded-xl shadow-retro hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="emailText" class="editable">69202102006@scphkk.ac.th</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Retro Polaroid Photo Frame -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative bg-white p-4 pb-12 border-4 border-ink rounded-xl shadow-retro-lg rotate-2 hover:rotate-0 transition-transform duration-300 max-w-sm w-full">
+                        <!-- Tape Graphic -->
+                        <div class="w-24 h-7 bg-mustard/80 border-2 border-ink/40 absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-2"></div>
+                        
+                        <!-- Photo Container with Vintage Filter -->
+                        <div class="aspect-square w-full bg-paper-dark border-2 border-ink rounded-lg overflow-hidden relative group">
+                            <img 
+                                src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=800&q=80" 
+                                alt="Paramedic Student Retro Portrait" 
+                                onerror="this.src='https://placehold.co/600x600/E6DEC8/18181B?text=PARAMEDIC+69'"
+                                class="w-full h-full object-cover sepia-[.25] contrast-110 group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <!-- Retro Date Stamp on Photo -->
+                            <div class="absolute bottom-2 right-2 bg-ink/80 text-rust font-mono text-xs px-2 py-0.5 rounded font-bold tracking-widest">
+                                '26 12 09
+                            </div>
+                        </div>
+
+                        <!-- Polaroid Handwritten Caption -->
+                        <div class="mt-4 text-center">
+                            <p class="font-mono font-bold text-lg text-ink editable">FUTURE PARAMEDIC // SCPHKK</p>
+                            <p class="font-mono text-xs text-ink/60 editable">ID: 69202102006 • KHON KAEN</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Skills & Emergency Gear (Bento Grid Retro Style) -->
+        <section id="skills" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-4 border-ink pb-4 gap-2">
+                <div>
+                    <span class="font-mono text-sm font-bold text-rust uppercase tracking-widest">// CAPABILITIES & TOOLKIT</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl">สกิล & อุปกรณ์คู่ใจ</h2>
+                </div>
+                <span class="font-mono text-xs bg-ink text-paper px-3 py-1 rounded-full self-start sm:self-auto">
+                    STATUS: ACTIVE DUTY
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Emergency Medicine -->
+                <div class="bg-paper border-4 border-ink rounded-2xl p-6 shadow-retro hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 bg-rust text-paper border-2 border-ink rounded-xl flex items-center justify-center text-xl mb-4 shadow-retro-sm">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2 editable">Pre-Hospital Care</h3>
+                    <p class="text-sm text-ink/80 mb-4 leading-relaxed editable">
+                        การประเมินผู้ป่วยฉุกเฉิน ณ จุดเกิดเหตุ การทำ CPR & AED การดามกระดูก และการเคลื่อนย้ายผู้บาดเจ็บอย่างปลอดภัยตามมาตรฐานสากล
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                        <span class="bg-paper-dark border border-ink px-2.5 py-1 rounded-md">BLS / ACLS</span>
+                        <span class="bg-paper-dark border border-ink px-2.5 py-1 rounded-md">Trauma Care</span>
+                        <span class="bg-paper-dark border border-ink px-2.5 py-1 rounded-md">Triage</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Smart AI & Tech -->
+                <div class="bg-mustard border-4 border-ink rounded-2xl p-6 shadow-retro hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 bg-ink text-mustard border-2 border-ink rounded-xl flex items-center justify-center text-xl mb-4 shadow-retro-sm">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2 editable">Smart AI & Digital</h3>
+                    <p class="text-sm text-ink/90 mb-4 leading-relaxed editable">
+                        ประยุกต์ใช้ปัญญาประดิษฐ์ (AI) ในการสรุปเคสทางการแพทย์ วิเคราะห์ข้อมูลสุขภาพ และสร้างสื่อให้ความรู้การปฐมพยาบาลเบื้องต้น
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                        <span class="bg-paper border border-ink px-2.5 py-1 rounded-md">Prompt Design</span>
+                        <span class="bg-paper border border-ink px-2.5 py-1 rounded-md">GE 25303 AI</span>
+                        <span class="bg-paper border border-ink px-2.5 py-1 rounded-md">Web Creation</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Creative & Lifestyle -->
+                <div class="bg-paper border-4 border-ink rounded-2xl p-6 shadow-retro hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 bg-cobalt text-paper border-2 border-ink rounded-xl flex items-center justify-center text-xl mb-4 shadow-retro-sm">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2 editable">Vintage & Creative</h3>
+                    <p class="text-sm text-ink/80 mb-4 leading-relaxed editable">
+                        การสื่อสารภายใต้ภาวะกดดัน การทำงานเป็นทีมร่วมกับสหวิชาชีพ การถ่ายภาพสไตล์เรโทร และการออกแบบกราฟิกแนว Zine
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                        <span class="bg-paper-dark border border-ink px-2.5 py-1 rounded-md">Teamwork</span>
+                        <span class="bg-paper-dark border border-ink px-2.5 py-1 rounded-md">Film Photo</span>
+                        <span class="bg-paper-dark border border-ink px-2.5 py-1 rounded-md">Canva / HTML</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Field Log / Projects (Cassette & Newspaper Clipping Style) -->
+        <section id="projects" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-4 border-ink pb-4 gap-2">
+                <div>
+                    <span class="font-mono text-sm font-bold text-rust uppercase tracking-widest">// FIELD LOG & ARCHIVES</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl">บันทึกผลงาน & กิจกรรมเด่น</h2>
+                </div>
+                <span class="font-mono text-xs font-bold text-ink/70">ARCHIVED 2025 - 2026</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <article class="bg-paper border-4 border-ink rounded-2xl overflow-hidden shadow-retro flex flex-col">
+                    <div class="bg-ink text-paper px-4 py-2 font-mono text-xs flex justify-between items-center">
+                        <span>LOG #001 // AI IN HEALTHCARE</span>
+                        <span class="text-mustard">★ FEATURED</span>
+                    </div>
+                    <div class="h-48 bg-paper-dark border-b-4 border-ink overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" 
+                            alt="AI Medical Project" 
+                            onerror="this.src='https://placehold.co/800x400/E6DEC8/18181B?text=AI+EMERGENCY+PROJECT'"
+                            class="w-full h-full object-cover sepia-[.2] hover:scale-105 transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl mb-2 editable">โครงงานการใช้ AI ช่วยคัดกรองอาการฉุกเฉิน</h3>
+                            <p class="text-sm text-ink/80 leading-relaxed editable">
+                                รายวิชา GE 25303 การใช้ปัญญาประดิษฐ์อย่างชาญฉลาด พัฒนาแนวทางการใช้ AI ช่วยประเมินอาการเบื้องต้นและแนะนำการปฐมพยาบาลก่อนรถพยาบาลไปถึง
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t-2 border-dashed border-ink/30 flex justify-between items-center font-mono text-xs font-bold">
+                            <span>TECH: GEMINI AI / HTML5</span>
+                            <span class="text-rust">COMPLETED ✓</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="bg-paper border-4 border-ink rounded-2xl overflow-hidden shadow-retro flex flex-col">
+                    <div class="bg-ink text-paper px-4 py-2 font-mono text-xs flex justify-between items-center">
+                        <span>LOG #002 // FIELD PRACTICE</span>
+                        <span class="text-rust">● EMERGENCY</span>
+                    </div>
+                    <div class="h-48 bg-paper-dark border-b-4 border-ink overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=800&q=80" 
+                            alt="Ambulance Simulation" 
+                            onerror="this.src='https://placehold.co/800x400/E6DEC8/18181B?text=EMS+SIMULATION'"
+                            class="w-full h-full object-cover sepia-[.2] hover:scale-105 transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl mb-2 editable">ฝึกปฏิบัติการกู้ชีพขั้นพื้นฐานและจำลองสถานการณ์</h3>
+                            <p class="text-sm text-ink/80 leading-relaxed editable">
+                                ฝึกซ้อมแผนเผชิญเหตุอุบัติเหตุหมู่ การสื่อสารวิทยุสื่อสารทางการแพทย์ และการดูแลผู้ป่วยวิกฤตบนรถพยาบาลฉุกเฉินระดับสูง (ALS)
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t-2 border-dashed border-ink/30 flex justify-between items-center font-mono text-xs font-bold">
+                            <span>PLACE: SCPHKK KHON KAEN</span>
+                            <span class="text-sage">PASSED ✓</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Retro Mixtape / Fun Facts & Dispatch Contact -->
+        <section id="contact" class="bg-ink text-paper border-4 border-ink rounded-2xl p-6 sm:p-10 shadow-retro-lg relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center relative z-10">
+                <div class="space-y-4">
+                    <span class="inline-block bg-rust text-paper font-mono text-xs font-bold px-3 py-1 rounded-md uppercase">
+                        ★ 24/7 DISPATCH & CONTACT
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+                        อยากชวนคุยเรื่องเรียน <br>
+                        <span class="text-mustard">โปรเจกต์ AI</span> หรือแลกเปลี่ยนไอเดีย?
+                    </h2>
+                    <p class="font-mono text-sm sm:text-base text-paper/80 editable">
+                        ติดต่อเราได้เสมอ ไม่ว่าจะเป็นเรื่องงานกลุ่ม กิจกรรมนักศึกษา หรือแชร์เพลย์ลิสต์เพลงยุค 90s ฟังระหว่างอ่านหนังสือสอบ!
+                    </p>
+                </div>
+
+                <!-- Retro Contact Card -->
+                <div class="bg-paper text-ink border-4 border-mustard rounded-xl p-6 space-y-4 shadow-retro">
+                    <div class="flex items-center justify-between border-b-2 border-ink pb-3">
+                        <span class="font-mono font-bold text-sm">CONNECT_CHANNELS.EXE</span>
+                        <div class="flex gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-rust border border-ink"></span>
+                            <span class="w-3 h-3 rounded-full bg-mustard border border-ink"></span>
+                            <span class="w-3 h-3 rounded-full bg-sage border border-ink"></span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 font-mono text-sm font-bold">
+                        <a href="mailto:69202102006@scphkk.ac.th" class="flex items-center justify-between p-3 bg-paper-dark hover:bg-mustard border-2 border-ink rounded-lg transition-colors">
+                            <span class="flex items-center gap-3">
+                                <i class="fa-solid fa-envelope text-rust text-lg"></i>
+                                <span class="editable">69202102006@scphkk.ac.th</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 bg-paper-dark hover:bg-mustard border-2 border-ink rounded-lg transition-colors">
+                            <span class="flex items-center gap-3">
+                                <i class="fa-brands fa-github text-ink text-lg"></i>
+                                <span class="editable">github.com/chonthicha-emt</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                        <a href="#" onclick="showToast('คัดลอก Instagram ID เรียบร้อย! @chonthicha.retro'); return false;" class="flex items-center justify-between p-3 bg-paper-dark hover:bg-mustard border-2 border-ink rounded-lg transition-colors">
+                            <span class="flex items-center gap-3">
+                                <i class="fa-brands fa-instagram text-rust text-lg"></i>
+                                <span class="editable">@chonthicha.retro</span>
+                            </span>
+                            <span class="text-xs bg-ink text-paper px-2 py-0.5 rounded">COPY</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t-4 border-ink bg-paper-dark py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs sm:text-sm font-bold">
+            <p class="editable">© 2026 CHONTHICHA PHOTHICHAIRAT • HOSTED ON GITHUB PAGES</p>
+            <p class="flex items-center gap-2">
+                <span>CRAFTED WITH</span>
+                <span class="bg-rust text-paper px-2 py-0.5 border border-ink rounded">TAILWIND CSS</span>
+                <span>& VINTAGE SOUL</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom Vintage Message Toast (No alert() used) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-ink text-paper border-4 border-mustard px-5 py-3 rounded-xl shadow-retro font-mono text-sm font-bold flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-mustard text-lg"></i>
+            <span id="toastMessage">คัดลอกข้อความสำเร็จ!</span>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        let isEditing = false;
+
+        // ฟังก์ชันเปิด-ปิดโหมดแก้ไขข้อความบนหน้าเว็บสดๆ
+        function toggleEditMode() {
+            isEditing = !isEditing;
+            const editables = document.querySelectorAll('.editable');
+            const btnText = document.getElementById('editBtnText');
+            const banner = document.getElementById('editBanner');
+            const btn = document.getElementById('editToggleBtn');
+
+            editables.forEach(el => {
+                el.contentEditable = isEditing;
+                if (isEditing) {
+                    el.classList.add('outline-dashed', 'outline-2', 'outline-rust', 'bg-white/60', 'px-1', 'rounded');
+                } else {
+                    el.classList.remove('outline-dashed', 'outline-2', 'outline-rust', 'bg-white/60', 'px-1', 'rounded');
+                }
+            });
+
+            if (isEditing) {
+                btnText.textContent = 'บันทึก & ดูตัวอย่าง';
+                banner.classList.remove('hidden');
+                btn.classList.replace('bg-mustard', 'bg-sage');
+                btn.classList.add('text-paper');
+                showToast('เปิดโหมดแก้ไขแล้ว! คลิกที่ข้อความเพื่อพิมพ์ได้เลย');
+            } else {
+                btnText.textContent = 'แก้ไขข้อมูลหน้าเว็บ';
+                banner.classList.add('hidden');
+                btn.classList.replace('bg-sage', 'bg-mustard');
+                btn.classList.remove('text-paper');
+                showToast('บันทึกการแสดงผลเรียบร้อย! (อย่าลืมก๊อปปี้โค้ดไปลง GitHub นะ)');
+            }
+        }
+
+        // ฟังก์ชันคัดลอกอีเมลด้วย document.execCommand ตามมาตรฐานความปลอดภัย iFrame
+        function copyEmail() {
+            const email = document.getElementById('emailText').innerText;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('คัดลอกอีเมล: ' + email + ' แล้ว!');
+        }
+
+        // ฟังก์ชันแสดงกล่องแจ้งเตือนสไตล์วินเทจแทน alert()
+        function showToast(message) {
+            const toast = document.getElementById('toastBox');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
